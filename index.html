@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relationship Expansion Engine — Deepening customer relationships for banks</title>
+<meta name="description" content="A live platform that scores every banking customer's room to grow — balances, product breadth, relationship value — then runs the deepening play agentically, with fair-lending and UDAAP checks built in." />
+
+<!-- ============================================================= -->
+<!-- Google Analytics 4 (gtag.js) — collects on all visits.        -->
+<!-- ============================================================= -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6XJ6CNV95V"></script>
+<script>
+  const GA_MEASUREMENT_ID = 'G-6XJ6CNV95V';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#0E1D16; --panel:#142820; --panel-2:#183426;
+    --line:rgba(58,128,112,.28); --line-soft:rgba(58,128,112,.16);
+    --text:#F9F7F3; --muted:#9FBAAD; --muted-2:#7F9A8D;
+    --teal:#3A8070; --teal-bright:#5AB79E; --terra:#C4714A; --terra-bright:#DB8659; --rose:#E8A0B4; --sage:#EDF0E8;
+    --hi:#5AB79E; --med:#E4B363; --lo:#C4714A; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none !important; transition:none !important} }
+  body{
+    margin:0; background:var(--ink); color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1200px 500px at 78% -8%, rgba(58,128,112,.16), transparent 60%),
+      radial-gradient(900px 500px at 5% 8%, rgba(196,113,74,.10), transparent 55%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+  a{color:var(--teal-bright); text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif; font-weight:600; letter-spacing:-.01em; line-height:1.08}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--teal-bright)}
+  :focus-visible{outline:2px solid var(--teal-bright); outline-offset:3px; border-radius:3px}
+
+  .nav{position:sticky; top:0; z-index:40; backdrop-filter:blur(10px); background:linear-gradient(var(--ink), rgba(14,29,22,.72)); border-bottom:1px solid var(--line-soft)}
+  .nav-in{display:flex; align-items:center; gap:22px; height:62px; max-width:var(--maxw); margin:0 auto; padding:0 28px}
+  .brand{display:flex; align-items:center; gap:11px; font-family:"Fraunces",serif; font-weight:600; font-size:18px; margin-right:auto}
+  .brand .dot{width:24px; height:24px; border-radius:50%; background:conic-gradient(from -90deg, var(--lo) 0 40%, var(--med) 40% 66%, var(--hi) 66% 100%); box-shadow:0 0 0 3px rgba(90,183,158,.14)}
+  .nav a{color:var(--muted); font-size:13.5px; font-family:"IBM Plex Mono",monospace; letter-spacing:.02em}
+  .nav a:hover{color:var(--text); text-decoration:none}
+  .nav .navlinks{display:flex; gap:20px}
+  @media(max-width:820px){ .nav .navlinks{display:none} }
+
+  .hero{padding:78px 0 30px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
+  @media(max-width:900px){ .hero{grid-template-columns:1fr; padding:52px 0 20px} }
+  .hero h1{font-size:clamp(34px,5.4vw,60px); margin:18px 0 0}
+  .hero h1 em{font-style:italic; color:var(--terra-bright)}
+  .lede{color:var(--muted); font-size:19px; margin-top:22px; max-width:42ch}
+  .cta-row{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:11px; font-weight:600; font-size:15px; border:1px solid transparent; cursor:pointer}
+  .btn-primary{background:var(--terra); color:#1a0e07; border-color:var(--terra-bright)}
+  .btn-primary:hover{background:var(--terra-bright); text-decoration:none}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal-bright); text-decoration:none}
+
+  .gauge-card{position:relative; background:linear-gradient(160deg,var(--panel),var(--panel-2)); border:1px solid var(--line); border-radius:22px; padding:26px 26px 20px; box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .gauge-card .tag{display:flex; justify-content:space-between; align-items:center; font-size:11.5px}
+  .gauge-svg{display:block; width:100%; height:auto; margin:6px 0 2px}
+  .needle{transform-origin:200px 190px; animation:sweep 4.2s cubic-bezier(.6,0,.2,1) .3s both}
+  @keyframes sweep{0%{transform:rotate(-90deg)}60%{transform:rotate(58deg)}75%{transform:rotate(44deg)}100%{transform:rotate(50deg)}}
+  .flowdot{animation:flow 2.6s linear infinite}
+  .flowdot.d2{animation-delay:.6s} .flowdot.d3{animation-delay:1.2s}
+  @keyframes flow{0%{offset-distance:0%; opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%; opacity:0}}
+  .loopring{animation:pulse 3s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+  .prow{display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+  .pchip{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:4px 9px; border-radius:20px; border:1px solid var(--line); color:var(--muted)}
+  .pchip.held{background:rgba(58,128,112,.22); border-color:var(--teal-bright); color:var(--text)}
+  .pchip.next{border-color:var(--rose); color:var(--rose); border-style:dashed}
+  .gauge-legend{display:flex; gap:16px; justify-content:center; margin-top:12px; font-size:11.5px; color:var(--muted)}
+  .gauge-legend b{color:var(--text); font-weight:600}
+  .chip{display:inline-flex; align-items:center; gap:6px} .sw{width:9px;height:9px;border-radius:50%}
+
+  .ticker{border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); overflow:hidden; margin-top:34px; background:rgba(20,40,32,.4)}
+  .ticker-track{display:flex; gap:34px; white-space:nowrap; padding:12px 0; width:max-content; animation:marq 44s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .sig{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted); letter-spacing:.04em}
+  .sig::before{content:"›"; color:var(--teal-bright); margin-right:9px}
+
+  section{padding:74px 0; border-top:1px solid var(--line-soft)}
+  .sec-head{max-width:64ch; margin-bottom:40px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px); margin:12px 0 0}
+  .sec-head p{color:var(--muted); margin:16px 0 0; font-size:18px}
+  .num{font-family:"IBM Plex Mono",monospace; color:var(--teal-bright); font-size:13px; letter-spacing:.14em}
+
+  .grid{display:grid; gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){ .g3,.g4{grid-template-columns:1fr 1fr} }
+  @media(max-width:560px){ .g2,.g3,.g4{grid-template-columns:1fr} }
+  .card{background:linear-gradient(165deg,var(--panel),rgba(20,40,32,.55)); border:1px solid var(--line); border-radius:16px; padding:24px}
+  .card h3{font-size:20px; margin:0 0 8px} .card p{color:var(--muted); font-size:15.5px; margin:0}
+  .card .k{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-bright)}
+
+  .shift{position:relative; overflow:hidden}
+  .shift::after{content:""; position:absolute; inset:0 0 auto 0; height:3px}
+  .shift.agentic::after{background:linear-gradient(90deg,var(--teal),transparent)}
+  .shift.adaptive::after{background:linear-gradient(90deg,var(--rose),transparent)}
+  .shift.compliant::after{background:linear-gradient(90deg,var(--terra),transparent)}
+  .shift .big{font-family:"Fraunces",serif; font-size:15px; color:var(--muted); display:block; margin-top:14px}
+  .shift ul{margin:14px 0 0; padding:0 0 0 18px; color:var(--muted); font-size:14.5px}
+  .shift li{margin:6px 0}
+
+  .pipe{display:grid; grid-template-columns:repeat(7,1fr); gap:10px; margin-top:8px}
+  @media(max-width:900px){ .pipe{grid-template-columns:1fr 1fr} }
+  .stage{background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:16px 14px; position:relative}
+  .stage .st-n{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--teal-bright)}
+  .stage h4{font-family:"Fraunces",serif; font-weight:600; font-size:16px; margin:8px 0 6px}
+  .stage p{margin:0; color:var(--muted); font-size:12.8px; line-height:1.45}
+  .stage.core{border-color:rgba(90,183,158,.5); box-shadow:0 0 0 1px rgba(90,183,158,.18) inset}
+  .pipe-note{margin-top:16px; color:var(--muted-2); font-size:13.5px; font-family:"IBM Plex Mono",monospace}
+  .loopback{margin-top:14px; display:flex; align-items:center; gap:12px; color:var(--rose); font-size:13.5px; font-family:"IBM Plex Mono",monospace}
+  .loopback svg{flex:none}
+
+  .agent{display:flex; gap:14px; align-items:flex-start}
+  .agent .ax{flex:none; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; background:rgba(58,128,112,.16); border:1px solid var(--line); color:var(--teal-bright); font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600}
+  .agent h3{font-size:17px; margin:2px 0 4px} .agent p{font-size:14px}
+  .agent .hitl{display:inline-block; margin-top:8px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--med); border:1px solid rgba(228,179,99,.3); padding:2px 8px; border-radius:20px}
+
+  .loop{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; align-items:stretch; margin-top:8px}
+  @media(max-width:760px){ .loop{grid-template-columns:1fr 1fr} }
+  .lnode{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center}
+  .lnode .li{font-size:22px} .lnode h4{font-family:"Fraunces",serif; font-size:15px; margin:6px 0 4px} .lnode p{margin:0; color:var(--muted); font-size:12.5px}
+
+  .row{display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--line-soft)}
+  .row:last-child{border-bottom:0}
+  .row .from{flex:1; color:var(--muted)} .row .to{flex:1; color:var(--text)}
+  .row .arr{flex:none; color:var(--terra-bright); font-family:"IBM Plex Mono",monospace; padding-top:2px}
+  .row .lbl{display:block; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-2); margin-bottom:3px}
+  @media(max-width:640px){ .row{flex-direction:column; gap:6px} .row .arr{transform:rotate(90deg)} }
+
+  .benefit{display:flex; gap:14px; align-items:baseline}
+  .benefit .metric{font-family:"Fraunces",serif; font-size:15px; color:var(--terra-bright); flex:none; width:150px}
+  .benefit p{margin:0; color:var(--muted); font-size:15px}
+
+  .phase{display:grid; grid-template-columns:88px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--line-soft)}
+  .phase:last-child{border-bottom:0}
+  .phase .pn{font-family:"IBM Plex Mono",monospace; color:var(--teal-bright); font-size:13px; letter-spacing:.1em}
+  .phase h3{font-size:20px; margin:0 0 6px} .phase p{margin:0; color:var(--muted); font-size:15px}
+
+  .callout{background:linear-gradient(150deg,rgba(58,128,112,.14),rgba(196,113,74,.08)); border:1px solid var(--line); border-radius:18px; padding:30px 30px}
+  .callout h3{font-size:24px; margin:0 0 10px} .callout p{color:var(--muted); margin:0; font-size:16px}
+
+  footer{border-top:1px solid var(--line-soft); padding:44px 0 96px; color:var(--muted); font-size:14.5px}
+  footer .fcontact{font-family:"Fraunces",serif; font-size:20px; color:var(--text); margin-bottom:8px}
+  footer .fnote{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted-2); margin-top:14px}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> Relationship Engine</div>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#core">Engine</a>
+      <a href="#shifts">Three shifts</a>
+      <a href="#arch">Architecture</a>
+      <a href="#agents">Agents</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#value">Why banks switch</a>
+    </nav>
+    <a class="btn btn-ghost" href="#value" style="padding:9px 15px; font-size:13px;">Why it pays</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Relationship Expansion Engine · a live platform for banks</span>
+      <h1>Your most valuable customers aren't your biggest spenders. They're your deepest <em>relationships</em>.</h1>
+      <p class="lede">Our platform scores every customer's room to grow with your bank — balances, product breadth, and relationship value — from 18 signals. Then it runs the deepening play end to end: the right next product, to the right household, through the right channel, with fair-lending and UDAAP checks built into every step.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#shifts">See the three shifts →</a>
+        <a class="btn btn-ghost" href="#compliance">The compliance model</a>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: Relationship Expansion Score + product holding + next-best-product -->
+    <div class="gauge-card reveal">
+      <div class="tag">
+        <span class="mono" style="color:var(--muted)">HOUSEHOLD · RES</span>
+        <span class="mono" style="color:var(--hi)">HIGH · PLATINUM</span>
+      </div>
+      <svg class="gauge-svg" viewBox="0 0 400 250" role="img" aria-label="Relationship Expansion Score gauge reading 78, with signals feeding in and an adaptive feedback loop">
+        <defs>
+          <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#C4714A"/><stop offset=".5" stop-color="#E4B363"/><stop offset="1" stop-color="#5AB79E"/>
+          </linearGradient>
+        </defs>
+        <path d="M70,190 A130,130 0 0 1 330,190" fill="none" stroke="rgba(58,128,112,.22)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M70,190 A130,130 0 0 1 330,190" fill="none" stroke="url(#arc)" stroke-width="16" stroke-linecap="round" pathLength="100"/>
+        <g stroke="rgba(249,247,243,.35)" stroke-width="2">
+          <line x1="70" y1="190" x2="82" y2="186"/><line x1="200" y1="60" x2="200" y2="74"/><line x1="330" y1="190" x2="318" y2="186"/>
+        </g>
+        <g class="needle">
+          <line x1="200" y1="190" x2="200" y2="86" stroke="#F9F7F3" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="200" cy="190" r="9" fill="#F9F7F3"/><circle cx="200" cy="190" r="4" fill="#142820"/>
+        </g>
+        <text x="200" y="150" text-anchor="middle" font-family="Fraunces, serif" font-size="46" fill="#F9F7F3" font-weight="600">78</text>
+        <text x="200" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9FBAAD" letter-spacing="2">RES / 100</text>
+        <path d="M40,60 C120,60 150,150 195,178" fill="none" stroke="rgba(90,183,158,.30)" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <circle class="flowdot" r="3.2" fill="#5AB79E" style="offset-path:path('M40,60 C120,60 150,150 195,178')"/>
+        <circle class="flowdot d2" r="3.2" fill="#E8A0B4" style="offset-path:path('M40,60 C120,60 150,150 195,178')"/>
+        <circle class="flowdot d3" r="3.2" fill="#E4B363" style="offset-path:path('M40,60 C120,60 150,150 195,178')"/>
+        <text x="36" y="52" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9FBAAD">18 signals →</text>
+        <path class="loopring" d="M300,120 C368,120 368,222 250,222 C170,222 150,206 150,206" fill="none" stroke="#E8A0B4" stroke-width="1.6" stroke-dasharray="4 6"/>
+        <polygon class="loopring" points="150,206 160,200 160,214" fill="#E8A0B4"/>
+        <text x="360" y="116" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E8A0B4">outcomes reweight ↻</text>
+      </svg>
+      <div class="prow" aria-label="Products held and next best product">
+        <span class="pchip held">Checking</span>
+        <span class="pchip held">Savings</span>
+        <span class="pchip held">Card</span>
+        <span class="pchip held">Mortgage</span>
+        <span class="pchip next">Wealth · next best</span>
+        <span class="pchip">Auto</span>
+      </div>
+      <div class="gauge-legend">
+        <span class="chip"><span class="sw" style="background:var(--hi)"></span> held</span>
+        <span class="chip"><span class="sw" style="background:var(--rose)"></span> next best</span>
+        <span class="chip mono" style="color:var(--rose)">adaptive loop</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- SIGNAL TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="sig">Deposit level</span><span class="sig">Product breadth</span><span class="sig">Loan level</span><span class="sig">AUM level</span><span class="sig">Balance trend</span><span class="sig">Primary-bank</span><span class="sig">Transaction activity</span><span class="sig">Digital engagement</span><span class="sig">Activity recency</span><span class="sig">Cross-sell acceptance</span><span class="sig">Premium tier</span><span class="sig">Income capacity</span><span class="sig">Rate independence</span><span class="sig">Profitability</span><span class="sig">Tenure</span><span class="sig">Lifecycle alignment</span><span class="sig">Location value</span><span class="sig">Interaction engagement</span>
+    <span class="sig">Deposit level</span><span class="sig">Product breadth</span><span class="sig">Loan level</span><span class="sig">AUM level</span><span class="sig">Balance trend</span><span class="sig">Primary-bank</span><span class="sig">Transaction activity</span><span class="sig">Digital engagement</span><span class="sig">Activity recency</span><span class="sig">Cross-sell acceptance</span><span class="sig">Premium tier</span><span class="sig">Income capacity</span><span class="sig">Rate independence</span><span class="sig">Profitability</span><span class="sig">Tenure</span><span class="sig">Lifecycle alignment</span><span class="sig">Location value</span><span class="sig">Interaction engagement</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- CORE -->
+  <section id="core">
+    <div class="sec-head reveal">
+      <span class="num">01 — THE ENGINE AT THE CORE</span>
+      <h2>Value isn't the transaction. It's the relationship.</h2>
+      <p>A customer who parks $250k in deposits and never swipes a card is worth more than one who transacts daily and holds nothing. The platform gets this. It scores each household on a Relationship Expansion Score — balances, product breadth, and relationship NPV across net interest margin, fees, and AUM — banded so you can see, in the open, who has room to grow and who's ready to leave. Every score is inspectable; no black box deciding who your bank calls.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><span class="k">Deterministic</span><h3>Signals → RES</h3><p>Eighteen weighted signals composite into a 0–100 Relationship Expansion Score. Change a weight, watch the book re-rank. No mystery between input and output.</p></div>
+      <div class="card reveal"><span class="k">Economic</span><h3>Revenue, not activity</h3><p>Relationship revenue is modelled from deposit NIM, loan spread, AUM fees, and interchange — then projected to NPV by tenure and tier. You rank by value, not noise.</p></div>
+      <div class="card reveal"><span class="k">Actionable</span><h3>Share-of-wallet gap</h3><p>Income-implied capacity minus what you actually hold reveals the room to grow — and the single next-best product for each household to close it.</p></div>
+    </div>
+  </section>
+
+  <!-- THREE SHIFTS -->
+  <section id="shifts">
+    <div class="sec-head reveal">
+      <span class="num">02 — THE THREE SHIFTS</span>
+      <h2>Same engine. Three things it learns to do.</h2>
+      <p>Scoring a relationship is table stakes. Growing it — safely, at scale, and getting smarter each quarter — takes three distinct capabilities layered onto the same math.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card shift agentic reveal">
+        <span class="k">Agentic</span>
+        <h3>From a dashboard to a team</h3>
+        <span class="big">A report names the opportunity. Agents go and work it.</span>
+        <ul>
+          <li>Agents segment relationships, pick the next-best product, draft the outreach, and orchestrate the journey.</li>
+          <li>The deterministic RES stays the source of truth; agents decide around it, never over it.</li>
+          <li>A banker approves every consequential action — offer, rate, channel.</li>
+        </ul>
+      </div>
+      <div class="card shift adaptive reveal">
+        <span class="k">Adaptive</span>
+        <h3>From fixed weights to a loop</h3>
+        <span class="big">What actually deepened relationships last quarter tunes the score this quarter.</span>
+        <ul>
+          <li>Booked products and retained balances flow back and reweight the signals — for your book, not in general.</li>
+          <li>Episodic memory keeps what worked, so the model compounds instead of resetting.</li>
+          <li>Holdouts and shrinkage keep it learning true lift, not chasing noise.</li>
+        </ul>
+      </div>
+      <div class="card shift compliant reveal">
+        <span class="k">Compliant</span>
+        <h3>From risk to a gate</h3>
+        <span class="big">Fair-lending and UDAAP checks run before anything ships — not in the post-mortem.</span>
+        <ul>
+          <li>Every targeting decision is tested for disparate impact and logged, reconstructable end to end.</li>
+          <li>Consent and GLBA privacy gate what data may be used, before scoring runs.</li>
+          <li>No pushing accounts nobody asked for — the model optimizes fit and consent, not quota.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="arch">
+    <div class="sec-head reveal">
+      <span class="num">03 — HOW IT'S WIRED</span>
+      <h2>One pipeline, from core-banking data to a smarter next conversation.</h2>
+      <p>Get data in, make it uniform, score it deterministically, let agents act, measure the revenue truth, and feed it back. The RES engine (highlighted) is the core; everything else wraps around it.</p>
+    </div>
+    <div class="pipe">
+      <div class="stage reveal"><span class="st-n">01</span><h4>Ingest</h4><p>Core banking, cards, wealth, and CRM — files, warehouse, or connectors.</p></div>
+      <div class="stage reveal"><span class="st-n">02</span><h4>Canonical schema</h4><p>Every source maps to one household relationship record.</p></div>
+      <div class="stage core reveal"><span class="st-n">03</span><h4>RES engine</h4><p>The deterministic 18-signal score — the live heart of the platform.</p></div>
+      <div class="stage reveal"><span class="st-n">04</span><h4>Agentic layer</h4><p>Segment, choose next-best product, draft, orchestrate — banker-approved.</p></div>
+      <div class="stage reveal"><span class="st-n">05</span><h4>Activation</h4><p>App, email, RM outreach, branch — through your existing channels.</p></div>
+      <div class="stage reveal"><span class="st-n">06</span><h4>Attribution</h4><p>Booked products, retained balances, revenue and NPV — the real result.</p></div>
+      <div class="stage reveal"><span class="st-n">07</span><h4>Adaptive loop</h4><p>Outcomes reweight the signals for your book.</p></div>
+    </div>
+    <div class="loopback reveal">
+      <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25,4 H8 a5,5 0 0 0 0,10 h9" fill="none" stroke="#E8A0B4" stroke-width="1.6" stroke-dasharray="3 4"/><polygon points="17,10 24,14 24,6" fill="#E8A0B4"/></svg>
+      Step 07 feeds Step 03 — the loop is what makes the score adaptive rather than static.
+    </div>
+    <p class="pipe-note reveal">Fair-lending, UDAAP, consent &amp; model-governance checks sit in front of Step 04 — nothing activates until it clears.</p>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="agents">
+    <div class="sec-head reveal">
+      <span class="num">04 — THE AGENT ROSTER</span>
+      <h2>Eight agents, each owning one job.</h2>
+      <p>Narrow agents with defined outputs are easier to trust, test, and govern than one all-purpose model — and in banking, governable is the whole game. Each has a human checkpoint where the stakes are real.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card agent reveal"><span class="ax">01</span><div><h3>Onboarding</h3><p>Maps core-banking, card, and wealth feeds into one household record, scores readiness, and flags gaps before anything runs.</p><span class="hitl">human confirms mapping</span></div></div>
+      <div class="card agent reveal"><span class="ax">02</span><div><h3>Segmentation</h3><p>Turns RES and tiers into live relationship segments — deepen, retain, reactivate — and keeps them current.</p><span class="hitl">auto · reviewable</span></div></div>
+      <div class="card agent reveal"><span class="ax">03</span><div><h3>Next-Best-Product</h3><p>Chooses the one product each household is most ready for by fit, capacity, and life-stage — and explains why.</p><span class="hitl">banker approves</span></div></div>
+      <div class="card agent reveal"><span class="ax">04</span><div><h3>Creative</h3><p>Drafts outreach matched to the household and product, within approved, compliant language.</p><span class="hitl">human approves copy</span></div></div>
+      <div class="card agent reveal"><span class="ax">05</span><div><h3>Journey</h3><p>Sequences the touches — timing, channel, RM vs digital — into a coherent path, not a blast.</p><span class="hitl">human approves launch</span></div></div>
+      <div class="card agent reveal"><span class="ax">06</span><div><h3>Retention Monitor</h3><p>Watches balance trend and dormancy for early attrition signals and triggers save motions in time.</p><span class="hitl">guardrailed autonomy</span></div></div>
+      <div class="card agent reveal"><span class="ax">07</span><div><h3>Attribution</h3><p>Ties outreach to booked products, retained balances, and revenue — the outcome truth the loop learns from.</p><span class="hitl">auto</span></div></div>
+      <div class="card agent reveal"><span class="ax">08</span><div><h3>Compliance</h3><p>Runs fair-lending, UDAAP, and consent checks before anything ships — and logs every decision for exam.</p><span class="hitl">blocks on violation</span></div></div>
+    </div>
+  </section>
+
+  <!-- ADAPTIVE LOOP -->
+  <section id="loop">
+    <div class="sec-head reveal">
+      <span class="num">05 — WHY IT GETS BETTER</span>
+      <h2>The loop that turns bookings into a sharper score.</h2>
+      <p>Fixed weights are a guess. This closes the circle: what actually deepened relationships becomes the evidence that retunes the signals — for your book, your products, your customers.</p>
+    </div>
+    <div class="loop">
+      <div class="lnode reveal"><div class="li">◎</div><h4>Score &amp; act</h4><p>RES drives the play.</p></div>
+      <div class="lnode reveal"><div class="li">◉</div><h4>Observe</h4><p>Bookings &amp; balances.</p></div>
+      <div class="lnode reveal"><div class="li">⇄</div><h4>Attribute</h4><p>Link revenue to outreach.</p></div>
+      <div class="lnode reveal"><div class="li">⟲</div><h4>Reweight</h4><p>Lift updates the signals.</p></div>
+      <div class="lnode reveal"><div class="li">✦</div><h4>Remember</h4><p>Keep what worked; repeat.</p></div>
+    </div>
+    <p class="pipe-note reveal" style="margin-top:18px">Guardrails: holdout groups measure true lift, shrinkage damps small-sample swings, and model governance sets the bounds the optimizer may move within.</p>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section id="compliance">
+    <div class="sec-head reveal">
+      <span class="num">06 — COMPLIANT BY DEFAULT</span>
+      <h2>In banking, "governable" isn't a constraint. It's the product.</h2>
+      <p>Targeting customers by income, balances, and product need runs straight into fair-lending, UDAAP, privacy, and model-risk rules. The platform treats each as a gate in the pipeline, so the safe path is the default path — and the audit trail is already written when the examiner asks.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="k">Fair lending</span><h3>Disparate-impact tested</h3><p>Targeting is checked against ECOA / Reg B before it ships, with the reasoning logged for every decision.</p></div>
+      <div class="card reveal"><span class="k">UDAAP</span><h3>Fit over quota</h3><p>The model optimizes genuine fit and consent — never pushing accounts a customer didn't ask for.</p></div>
+      <div class="card reveal"><span class="k">Privacy</span><h3>GLBA &amp; consent</h3><p>Consent and data-use rules gate what the score may see; data minimization and retention limits by default.</p></div>
+      <div class="card reveal"><span class="k">Model risk</span><h3>Governed &amp; explainable</h3><p>Transparent weights, versioned models, holdout validation, and a full audit trail built for SR 11-7 review.</p></div>
+    </div>
+    <div style="height:20px"></div>
+    <div class="callout reveal">
+      <h3>Built to survive an exam, not just a quarter.</h3>
+      <p>Because the score is deterministic and every action is logged, you can show a regulator exactly why a household was contacted, on what data, and with what result. Growth and defensibility stop being a trade-off.</p>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section id="value">
+    <div class="sec-head reveal">
+      <span class="num">07 — WHY BANKS SWITCH</span>
+      <h2>One relationship, seen whole — and grown on purpose.</h2>
+      <p>Most banks see a customer as a stack of product silos. That's how you miss the mortgage a loyal depositor is about to take out somewhere else. Here's the trade, line by line.</p>
+    </div>
+
+    <h3 style="font-size:20px; margin:0 0 6px">Problems it solves</h3>
+    <div style="margin-top:8px">
+      <div class="row reveal"><div class="from"><span class="lbl">Today</span>Each product managed in its own silo</div><div class="arr">→</div><div class="to"><span class="lbl">With the platform</span>One household relationship, scored across every product</div></div>
+      <div class="row reveal"><div class="from"><span class="lbl">Today</span>Cross-sell blasted to the whole book</div><div class="arr">→</div><div class="to"><span class="lbl">With the platform</span>The next-best product for each household, by fit and capacity</div></div>
+      <div class="row reveal"><div class="from"><span class="lbl">Today</span>Deepening decided by gut and quota</div><div class="arr">→</div><div class="to"><span class="lbl">With the platform</span>Share-of-wallet gap × propensity, ranked and explainable</div></div>
+      <div class="row reveal"><div class="from"><span class="lbl">Today</span>Attrition noticed after the balance leaves</div><div class="arr">→</div><div class="to"><span class="lbl">With the platform</span>Falling-balance and dormancy early warning, in time to act</div></div>
+      <div class="row reveal"><div class="from"><span class="lbl">Today</span>Cross-sell that invites fair-lending &amp; UDAAP risk</div><div class="arr">→</div><div class="to"><span class="lbl">With the platform</span>Compliance and audit enforced before anything ships</div></div>
+      <div class="row reveal"><div class="from"><span class="lbl">Today</span>No line from outreach to real revenue</div><div class="arr">→</div><div class="to"><span class="lbl">With the platform</span>Attribution to NIM, fees, and relationship NPV</div></div>
+    </div>
+
+    <div style="height:34px"></div>
+    <h3 style="font-size:20px; margin:0 0 12px">How banks benefit</h3>
+    <div class="grid g2">
+      <div class="reveal"><div class="benefit"><span class="metric">Revenue per relationship</span><p>Deepening lifts NIM, fees, and AUM together — value grows across the household, not one product at a time.</p></div></div>
+      <div class="reveal"><div class="benefit"><span class="metric">Share of wallet</span><p>The next-best-product engine turns income-implied capacity you can't currently see into booked balances.</p></div></div>
+      <div class="reveal"><div class="benefit"><span class="metric">Primacy &amp; retention</span><p>Rewarding direct-deposit and primary-bank behaviour makes relationships stickier and cheaper to keep.</p></div></div>
+      <div class="reveal"><div class="benefit"><span class="metric">Lower attrition</span><p>Balance-trend and dormancy signals catch runoff early, when a conversation can still save it.</p></div></div>
+      <div class="reveal"><div class="benefit"><span class="metric">Defensible posture</span><p>Fair-lending-tested, fully-audited targeting turns compliance from a liability into something you can show an examiner.</p></div></div>
+      <div class="reveal"><div class="benefit"><span class="metric">Compounding edge</span><p>Per-book reweighting means the model sharpens the longer it runs — a moat that follows your data, not the vendor.</p></div></div>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section id="rollout">
+    <div class="sec-head reveal">
+      <span class="num">08 — HOW TO GET THERE</span>
+      <h2>Scope small, prove the loop, then scale.</h2>
+      <p>The platform is live today, so getting started is fast and low-risk. Each phase ships something usable and de-risks the next.</p>
+    </div>
+    <div class="phase reveal"><div class="pn">PHASE 1</div><div><h3>Point it at your data</h3><p>Connect core-banking, card, and wealth feeds and get RES-scored households with next-best-product in days — not a quarter-long data project.</p></div></div>
+    <div class="phase reveal"><div class="pn">PHASE 2</div><div><h3>One deepening play, one channel, real attribution</h3><p>Run a single next-best-product motion with revenue attribution and fair-lending checks. Prove the loop closes before widening it.</p></div></div>
+    <div class="phase reveal"><div class="pn">PHASE 3</div><div><h3>Full roster &amp; adaptive reweighting</h3><p>Bring on the remaining agents and switch on outcome-driven reweighting under holdouts and model governance.</p></div></div>
+    <div class="phase reveal"><div class="pn">PHASE 4</div><div><h3>Multi-line-of-business &amp; configurable</h3><p>Package it: per-book models, à-la-carte features, and a canonical schema that makes each new business line a configuration, not a rebuild.</p></div></div>
+  </section>
+
+  <!-- DEMO CTA -->
+  <section id="demo" style="text-align:center; padding:84px 0 40px">
+    <span class="eyebrow">See it on your book</span>
+    <h2 style="font-size:clamp(28px,4vw,44px); margin:14px auto 0; max-width:22ch">Want to see it run on your relationships?</h2>
+    <p style="color:var(--muted); font-size:18px; margin:18px auto 0; max-width:52ch">A short walkthrough on your own data — the RES score, the next-best-product engine, the compliance gate, and the adaptive loop, live. <b style="color:var(--text)">Message Tarun Dasari on LinkedIn</b> and I'll set up a quick demo.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="fcontact">Contact Tarun Dasari for a quick demo.</div>
+    <div>Message me on LinkedIn to see the Relationship Expansion Engine run on your own book — RES scoring, next-best-product, and compliance-by-default.</div>
+    <div class="fnote">Relationship Expansion Engine — an explainer. Figures and copy are illustrative. Retail is a sibling vertical; the same engine runs both by swapping the data model, not the machine.</div>
+  </footer>
+
+</div>
+
+<script>
+  // ---- Scroll reveal ----
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
